@@ -1,0 +1,214 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+
+\usepackage{graphicx,url}
+
+%\usepackage[brazil]{babel}   
+\usepackage[latin1]{inputenc}  
+
+     
+\sloppy
+
+\title{Major Finantial Contracts\\ An analysis of credit flux in a globalized World}
+
+\author{Leonardo S. T. Souza\inst{1}}
+
+
+\address{Polytechnic School -- Federal University of Rio de Janeiro
+  (UFRJ)\\
+  University City -- 21941-909 -- Rio de Janeiro -- RJ -- Brazil
+}
+
+\begin{document} 
+
+\maketitle
+\begin{flushleft}
+\begin{abstract}
+  This paper presents an analysis about the global money flow through international
+  credit grant agreements. After this, it seeks to establish a metric to quantify
+  the importance of each actor in the world context, considering the topology of the
+  credit flow network, as well as inherent characteristics to its vertices and adges.
+\end{abstract}
+
+
+\section{Introduction}
+
+The international flow of financial resources is a phenomenon that has the capacity to impact the lives of practically all individuals on the planet. An incorrectly performed resource management can lead from simple inconveniences to major economic catastrophes. With the advent of globalization, international monetary flows have intensified and, because of this, understanding key characteristics of this process becomes increasingly necessary. 
+
+This paper aims to propose an efficient methodology to measure the importance of countries in the world credit market, as well as to compare and identify the main actors in this context.
+
+\section{Data} %\label{sec:firstpage}
+
+To perform the analysis, the database gathered by the World Bank, entitled \emph{Major Contract Awards}, was used. The \emph{dataset} includes data about contracts reviewed by the institution before being put into practice. All contracts are made between a creditor institution, registered in one of the World Bank member countries, and a project that, also registered in one of the member countries, wishes to obtain financing to invest in its area of operation. 
+
+The database does not include all contracts made by the organization and, because of this, it should be treated only as a sample of the distribution of the largest credit contracts granted by the institution.
+
+Despite this, the \emph{dataset} includes several relevant pieces of information about contracts evaluated since fiscal year 2004, which begins on July first, 2003, until the date when the data was obtained for the execution of the present analysis, on November 6 (six), 2016. 
+
+For the execution of the analysis, both creditor institutions and projects were abstracted to represent countries. In this way, all contracts in the database came to represent financial transactions between World Bank members.
+
+The main information used in the study was the \textbf{Fiscal Year}, which includes the days from July first of the previous year until June 30 (thirty) of the year in question, the \textbf{Borrower Country}, which is the one that takes the loan for itself, the \textbf{Supplier Country}, which represents the country where the financial institution is registered, which is not necessarily the place of origin of the money, although this equivalence is assumed in the execution of the analysis, and the \textbf{Total Contract Amount}, which represents the amount contemplated by the contract in US dollars.
+
+\section{Metodology}
+
+Before starting the analysis process, it was necessary to process the data that would be used. A quick analysis of the \emph{dataset} reveals that there are several contracts with the same Fiscal Year, Borrower Country, Supplier Country and Total Amount. Despite this, these entries are not considered duplicates. Some projects prefer to fragment the financing into several similar contracts, for various reasons. To prevent this fact from biasing the metric, all transactions between two specific countries were concatenated into only one, that is, all contracts between creditor country A and borrower country B had their values summed and were represented by only one entry. 
+
+To avoid the use of very large values in the calculations, all contracts came to be represented in millions of dollars, instead of units of dollars.
+
+Another relevant factor of the \emph{dataset} is the presence of \emph{dummy} countries, included to represent international organizations. An example of this is the "country" \emph{World}, created to represent donations made to the IFC (\emph{International Finance Corporation}). Other examples of this type of entry can be found in the \emph{dataset} represented by the names \emph{Africa}, \emph{Asia}, \emph{Middle East}, among others. Although these entries do not represent real countries, all of them were kept in the dataset since they were the destination of large transactions relevant to the calculation of the countries' importance. These entries, however, were not considered in the representation of the least central countries, since these institutions, in general, do not grant loans to third parties.
+
+The idea is to quantify the importance of each country through an equation, given the information present in the \emph{dataset}. For this, the obtained data was interpreted as a directed graph in which each vertex represents a country and each edge represents a transaction leaving the \textbf{Supplier Country} and arriving at the \textbf{Borrower Country}. In this way, quantifying the importance of a given country in the \emph{dataset} is analogous to calculating the centrality of the vertices in the network.
+
+After assembling the network, a topology with two connected components was obtained. The first (Figure~\ref{fig:exampleFig1}) included only 1 (one) vertex. All others were found in the largest connected component, which contained 226 vertices in total.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.2\textwidth]{comp1.png}
+\caption{First Connected Component - 1 vertex}
+\label{fig:exampleFig1}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.6\textwidth]{comp2.png}
+\caption{Second Connected Component - 226 vertices}
+\label{fig:exampleFig2}
+\end{figure}
+
+\section{Metrics}
+
+The most widespread algorithms for calculating centrality such as \textit{betweeness, Katz, PageRank}, among others, work very well in general cases. However, in specific cases, with many properties that need to be taken into consideration in the calculation, these metrics do not present a satisfactory result. Therefore, in order to obtain results more consistent with what is observed in the real world, it is necessary to create a metric that focuses on this scenario in particular. 
+
+First, the central characteristic of the Katz and PageRank centrality equations, the recursive calculation, will be used. It is desirable that creditors that lend money to other countries considered important be considered more central than those that provide credit to countries considered less relevant. In this way, the initial idea for the metric that will be established has the form.
+
+\begin{center}
+{\large $c_{v}=\beta + \alpha \sum_{j\epsilon N_{v}}\frac{w_{vj}}{W_{in_{j}}}\times c_{j}$}
+\end{center}
+
+Where $c_{i}$ is the centrality of vertex \textit{i}, $\alpha$ and $\beta$ are constants, $N_{v}$ is the set of neighbors of vertex v, $w_{vj}$ is the weight of the edge $v \rightarrow j$ and $W_{in_{j}}$ is the sum of the weights of the incoming edges at vertex j.
+
+The constant $\beta$ is used so that each vertex has an initial centrality and $\alpha$ controls the importance that will be given to the outgoing edges of the vertex whose centrality will be calculated.
+
+With the equation in this form each vertex will receive a portion of the centrality of its outgoing neighbors proportional to the percentage that its loans represent in the total amount of credit received by its borrowers. 
+
+This equation, however, has a serious vulnerability, since it considers only the ratio between the amount lent and the sum of the values received, but ignores the total amount. In this way, a country that alone lent a low amount to a country with high centrality would be contemplated with a centrality value inconsistent with its degree of global importance.
+
+In order to consider the total amount provided by a certain vertex, the equation adopted the form
+
+\begin{center}
+{\large $c_{v}=\beta + \alpha(W_{out_{v}}) \sum_{j\epsilon N_{v}}\frac{w_{vj}}{W_{in_{j}}}\times c_{j}$}
+\end{center}
+
+In which $\alpha$ is no longer constant and becomes a function of $W_{out_{v}}$, which represents the sum of all outgoing edges of a vertex v. Even so, the equation is not able to reflect another important characteristic, which is the popularity of a country in the credit market. It is desirable that a country that lends a certain amount to many countries be considered more important than a country that provides the same amount to a small number of borrowers.
+
+
+Therefore, the final form of the equation will have the form
+
+\begin{center}
+{\large $c_{v}=\beta + \alpha(W_{out_{v}}, d_{out_{v}}) \sum_{j\epsilon N_{v}}\frac{w_{vj}}{W_{in_{j}}}\times c_{j}$}
+\end{center}
+
+So that $\alpha$ is also a function of the outgoing degree of the vertex, represented by $d_{out_{v}}$. 
+
+For the calculations, $\alpha$ assumed the form
+
+\begin{center}
+{\large $\alpha(W_{out_{v}}, d_{out_{v}}) = a_{0} + a_{1} \times W_{out_{v}} + a_{2} \times d_{out_{v}}$}
+\end{center}
+
+Where $a_{0}$, $a_{1}$ and $a_{2}$ are constants.
+
+
+
+\section{Results}
+
+To calculate the metrics, the equation presented previously was executed several times in sequence so that the difference between the new centrality value of any vertex and the previous value was not greater than a tolerance of 0.0001.
+
+The values of the constants were chosen considering, equivalently, all the properties presented, paying attention to the orders of magnitude of the variables they were multiplying. Thus, empirically, the constants assumed the values contained in \textbf{Table 1}
+
+\begin{table}[h!]
+\centering
+ \begin{tabular}{|c c|} 
+ \hline
+ Constant & Value\\ [0.5ex] 
+ \hline\hline
+ $\beta$ & 1 \\ 
+ \hline
+ $a_{0}$ & 1 \\
+ \hline
+ $a_{1}$ & 0.000001 \\
+ \hline
+ $a_{2}$ & 0.001 \\
+ \hline
+\end{tabular}
+\caption{Constant values}
+\label{"Tabela 1"}
+\end{table}
+
+
+The result of the countries' centrality measurement can be seen in \textbf{Table 2}
+
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{ | c | c || c | c | } 
+\hline
+Country text& Centrality & Country & Centrality \\ [0.5ex]
+\hline
+China & 2.7645 & Spain & 1.5193 \\ 
+\hline
+France & 1.6095 & Germany & 1.4376 \\ 
+\hline
+United Kingdom & 1.5852 & Australia & 1.3963 \\ 
+\hline
+USA & 1.5436 & Italy & 1.3796 \\ 
+\hline
+India & 1.5209 & Canada & 1.3308 \\ 
+\hline
+
+\end{tabular}
+\caption{10 most central countries in the network}
+\label{"Tabela 2"} 
+\end{table}
+
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{ | c | c || c | c | } 
+\hline
+Country text& Centrality & Country & Centrality \\ [0.5ex]
+\hline
+Aruba & 1.0001 & Guadeloupe & 1.0000 \\ 
+\hline
+Guam & 1.0001 & Reunion & 1.0000 \\ 
+\hline
+Malta & 1.0000 & Brunei & 1.0000 \\ 
+\hline
+Montserrat & 1.0000 & United States Outlying Minor Islands & 1.0000 \\ 
+\hline
+Gibraltar & 1.0000 & Isle of Man & 1.0000 \\ 
+\hline
+
+\end{tabular}
+\caption{10 least central countries in the network}
+\label{"Tabela 3"} 
+\end{table}
+
+
+
+\section{Conclusion}
+
+By evaluating only the topology of the network, it was possible to measure the degree of importance of the vertices in the international scenario, considering only the flow of credit in the world. The result obtained was consistent with what is observed in the real world, with the major economic powers occupying the first positions in centrality. 
+
+\section{References}
+
+
+\bibliographystyle{sbc}
+%\bibliography{sbc-template}
+World Bank, Major Contract Awards. Available at: http://finances.worldbank.org/Procurement/Major-Contract-Awards/kdui-wcs3/data, Accessed on: November 06, 2016
+
+Page, Lawrence and Brin, Sergey and Motwani, Rajeev and Winograd, Terry (1999) The PageRank Citation Ranking: Bringing Order to the Web. Technical Report. Stanford InfoLab
+
+\end{flushleft}
+\end{document}

@@ -1,0 +1,220 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+
+\usepackage{graphicx,url}
+
+%\usepackage[brazil]{babel}   
+\usepackage[latin1]{inputenc}  
+
+     
+\sloppy
+
+\title{Grandes Contratos Financeiros\\ Uma análise sobre o fluxo de crédito no mundo globalizado}
+
+\author{Leonardo S. T. Souza\inst{1}}
+
+
+\address{Escola Politécnica -- Universidade Federal do Rio de Janeiro
+  (UFRJ)\\
+  Cidade Universitária -- 21941-909 -- Rio de Janeiro -- RJ -- Brazil
+}
+
+\begin{document} 
+
+\maketitle
+\begin{flushleft}
+\begin{abstract}
+  This paper presents an analysis about the global money flow through international
+  credit grant agreements. After this, it seeks to establish a metric to quantify
+  the importance of each actor in the world context, considering the topology of the
+  credit flow network, as well as inherent characteristics to its vertices and adges.
+\end{abstract}
+     
+\begin{resumo} 
+  Este artigo apresenta uma análise sobre o fluxo monetário global através de 
+  contratos de concessão crédito internacionais. A partir disto, busca estabelecer 
+  uma métrica a fim de quantificar a importância de cada um dos atores no contexto 
+  mundial, levando em consideração a topologia da rede de fluxo de capital, bem como características inerentes a seus vértices e arestas.
+\end{resumo}
+
+
+\section{Introdução}
+
+O fluxo internacional de recursos financeiros é um fenômeno que possui a capacidade de impactar a vida de praticamente todos os indivíduos no planeta. Uma gestão de recursos realizada de forma errada pode acarretar desde simples aborrecimentos a grandes catástrofes econômicas. Com o advento da globalização, os fluxos monetários internacionais se intensificaram e, por isto, entender características chave deste processo torna-se, cada vez mais, uma necessidade. 
+
+Este artigo objetiva propor uma metodologia eficiente para medir a importância dos países no mercado de crédito mundial, bem como comparar e identificar os principais atores neste contexto.
+
+\section{Dados} %\label{sec:firstpage}
+
+Para efetuar a análise, foi utilizada a base de dados reunida pelo Banco Mundial, entitulada \emph{Major Contract Awards}. O \emph{dataset} inclui dados sobre contratos revistos pela instituição antes de serem colocados em prática. Todos os contratos são realizados entre uma instituição credora, registrada em um dos países membros do Banco Mundial, e um projeto que, também registrado em um dos países membros, deseja obter um financiamento para investir em sua área de atuação. 
+
+A base não contempla todos os contratos realizados pela organização e, por isto, deve ser tratato apenas como uma amostra da distribuição dos contratos de crédito mais volumosos concedidos pela instituição.
+
+Apesar disto, o \emph{dataset} inclui diversas informações relevantes sobre contratos avaliados desde o ano fiscal de 2004, que tem início no dia primeiro de julho de 2003, até a data em que os dados foram obtidos para a execução da presente análise, no dia 6 (seis) de novembro de 2016. 
+
+Para a execução da análise, tanto instituições credoras quanto projetos foram abstraídos para representar países. Desta forma, todos os contratos da base passaram a representar transações financeiras entre membros do Banco Mundial.
+
+As principais informações utilizadas no estudo foram o \textbf{Ano Fiscal} (\emph{Fiscal Year}), que engloba os dias desde o primeiro de julho do ano anterior até o dia 30 (trinta) de junho do ano em questão, o \textbf{País Mutuário} (\emph{Borrower Country}), que é aquele que toma o empréstimo para si, o \textbf{País Credor} (\emph{Supplier Country}), que representa o país onde a instituição financeira está registrada, o que não necessariamente é o local de origem do dinheiro, apesar de esta equivalência ser assumida na execução da análise, e o \textbf{Valor Total} (\emph{Total Contract Amount}), que representa a quantia contemplada pelo contrato em dólares americanos.
+
+\section{Metodologia}
+Antes de ser dado início ao processo de análise, foi necessário tratar os dados que seriam utilizados. Uma análise rápida do \emph{dataset} revela que existem diversos contratos de mesmos ano Ano Fiscal, País Mutuário, País Credor e Valor Total. Apesar disto, estas entradas não são consideradas duplicatas. Alguns projetos preferem fragmentar o financiamento em diversos contratos parecidos, por motivos diversos. Para evitar que este fato enviesasse a métrica, todas as transações entre dois países específicos foram concatenadas em uma só, ou seja, todos os contratos entre o país credor A e o país mutuário B tiveram seus valores somados e foram representados por apenas uma entrada. 
+
+Para evitar a utilização de valores muito grandes na realização dos cálculos, todos os contratos passaram a ser representados em milhões de dólares, em vez de unidades de dólar.
+
+Outro fator relevante do \emph{dataset} é a presença de países \emph{dummy}, incluídos para representar organizações internacionais. Um exemplo disto é o "país" \emph{World}, criado para representar doações feitas para a IFC (\emph{International Finance Corporation}). Outros exemplos de entradas deste tipo podem ser encontradas no \emph{dataset} representadas pelos nomes \emph{Africa}, \emph{Asia}, \emph{Middle East}, entre outros. Apesar de estas entradas não representarem países de verdade, todas foram mantidas no conjunto de dados uma vez que foram o destino de transações volumosas e relevantes para o cálculo da importância dos países. Estas entradas, porém, não foram consideradas na representação dos países menos centrais, uma vez que estas instituições, em geral, não concedem empréstimos a terceiros.
+
+A ideia é quantificar a importância de cada país através de uma equação, dadas as informações presentes no \emph{dataset}. Para isto, os dados obtidos foram interpretados como um grafo direcionado em que cada vértice representa um país e cada aresta representa uma transação saindo do \textbf{País Credor} e chegando ao \textbf{País Mutuário}. desta forma, quantificar a importância de um dado país no \emph{dataset} é análogo a calcular a centralidade dos vértices na rede.
+
+Após a montagem da rede, foi obtida uma topologia com duas componentes conexas. A primeira (Figure~\ref{fig:exampleFig1}) incluía apenas 1 (um) vértice. Todos os outros se encontravam na maior das componentes conexas, que continha 226 vértices ao todo.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.2\textwidth]{comp1.png}
+\caption{Primeira Componente Conexa - 1 vértice}
+\label{fig:exampleFig1}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.6\textwidth]{comp2.png}
+\caption{Segunda Componente Conexa - 226 vértices}
+\label{fig:exampleFig2}
+\end{figure}
+
+\section{Métrica}
+
+Os algoritmos mais difundidos para o cálculo de centralidade como \textit{betweeness, Katz, PageRank}, entre outros, funcionam muito bem em casos gerais. Entretanto, em casos específicos, com muitas propriedades que precisam ser levadas em consideração no cálculo, estas métricas não apresentam um resultado satisfatório. Portanto, a fim de obter resultados mais condizentes com o que é observado no mundo real, se faz necessário criar uma métrica que foca neste cenário em especial. 
+
+Primeiramente será aproveitada a característica central das equações de centralidade de Katz e do PageRank, o cálculo recursivo. É desejável que os credores que emprestam dinheiro a outros países considerados importantes, sejam considerados mais centrais que aqueles que fornecem crédito a países considerados menos relevantes. Desta forma, a ideia inicial para a métrica que será estipulada tem a forma.
+
+\begin{center}
+{\large $c_{v}=\beta + \alpha \sum_{j\epsilon N_{v}}\frac{w_{vj}}{W_{in_{j}}}\times c_{j}$}
+\end{center}
+
+Onde $c_{i}$ é a centralidade do vértice \textit{i}, $\alpha$ e $\beta$ são constantes, $N_{v}$ é o conjunto de vizinhos do vértice v, $w_{vj}$ é o peso da aresta $v \rightarrow j$ e $W_{in_{j}}$ é a soma dos pesos das arestas de entrada no vértice j.
+
+A constante $\beta$ é usada para que cada um dos vértices possua uma centralidade inicial e $\alpha$ controla a importância que será dada às arestas de saída do vértice o qual a centralidade será calculada.
+
+Com a equação nesta forma cada vértice receberá uma porção da centralidade de seus vizinhos de saída proporcional à porcentagem que seus empréstimos representam no montante total de crédito recebido por seus mutuários. 
+
+Esta equação, entretanto, possui uma vulnerabilidade grave, uma vez que considera apenas a razão entre valor emprestado e soma dos valores recebidos, mas ignora o montante. Desta forma, um país que emprestasse sozinho um valor baixo a um país com alta centralidade seria contemplado com um valor de centralidade não condizente com seu grau de importância global.
+
+A fim de considerar a quantia total fornecida por um determinado vértice, a equação passou a adotar a forma
+
+\begin{center}
+{\large $c_{v}=\beta + \alpha(W_{out_{v}}) \sum_{j\epsilon N_{v}}\frac{w_{vj}}{W_{in_{j}}}\times c_{j}$}
+\end{center}
+
+Em que $\alpha$ deixa de ser constante e passa a ser uma função de $W_{out_{v}}$, que representa a soma de todas as arestas de saída de um vértice v. Ainda assim, a equação não é capaz de refletir outra característica importante, que é a popularidade de um país no mercado de crédito. É desejável que um país que empresta determinada quantia a muitos países seja considerado mais importante que um país que fornece o mesmo montante a uma pequena quantidade de mutuários.
+
+
+Portanto, a forma final da equação terá a forma
+
+\begin{center}
+{\large $c_{v}=\beta + \alpha(W_{out_{v}}, d_{out_{v}}) \sum_{j\epsilon N_{v}}\frac{w_{vj}}{W_{in_{j}}}\times c_{j}$}
+\end{center}
+
+De forma que $\alpha$ seja também uma função do grau de saída do vértice, representado por $d_{out_{v}}$. 
+
+Para a realização dos cálculos, $\alpha$ assumiu a forma
+
+\begin{center}
+{\large $\alpha(W_{out_{v}}, d_{out_{v}}) = a_{0} + a_{1} \times W_{out_{v}} + a_{2} \times d_{out_{v}}$}
+\end{center}
+
+Onde $a_{0}$, $a_{1}$ e $a_{2}$ são constantes.
+
+
+
+\section{Resultados}
+
+Para calcular as métricas, a equação apresentada anteriormente foi executada diversas vezes em sequência de forma que a diferença entre o novo valor de centralidade de um vértice qualquer e o valor anterior não fosse maior que uma tolerância de 0.0001.
+
+Os valores das constantes foram escolhidos considerando, de forma equivalente, todas as propriedades apresentadas, atentando para as ordens de grandeza das variáveis que estavam multiplicando. Assim, de forma empírica, as constantes assumiram os valores contidos na \textbf{Tabela 1}
+
+\begin{table}[h!]
+\centering
+ \begin{tabular}{|c c|} 
+ \hline
+ Constante & Valor\\ [0.5ex] 
+ \hline\hline
+ $\beta$ & 1 \\ 
+ \hline
+ $a_{0}$ & 1 \\
+ \hline
+ $a_{1}$ & 0.000001 \\
+ \hline
+ $a_{2}$ & 0.001 \\
+ \hline
+\end{tabular}
+\caption{Valores das constantes}
+\label{"Tabela 1"}
+\end{table}
+
+
+O resultado da medida de centralidade dos países pode ser visto na \textbf{Tabela 2}
+
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{ | c | c || c | c | } 
+\hline
+País text& Centralidade & País & Centralidade \\ [0.5ex]
+\hline
+China & 2.7645 & Espanha & 1.5193 \\ 
+\hline
+França & 1.6095 & Alemanha & 1.4376 \\ 
+\hline
+Reino Unido & 1.5852 & Austrália & 1.3963 \\ 
+\hline
+EUA & 1.5436 & Itália & 1.3796 \\ 
+\hline
+Índia & 1.5209 & Canadá & 1.3308 \\ 
+\hline
+
+\end{tabular}
+\caption{10 países mais centrais na rede}
+\label{"Tabela 2"} 
+\end{table}
+
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{ | c | c || c | c | } 
+\hline
+País text& Centralidade & País & Centralidade \\ [0.5ex]
+\hline
+Aruba & 1.0001 & Guadalupe & 1.0000 \\ 
+\hline
+Guam & 1.0001 & Reunião & 1.0000 \\ 
+\hline
+Malta & 1.0000 & Brunei & 1.0000 \\ 
+\hline
+Montserrat & 1.0000 & United States Outlying Minor Islands & 1.0000 \\ 
+\hline
+Gibraltar & 1.0000 & Isle of Man & 1.0000 \\ 
+\hline
+
+\end{tabular}
+\caption{10 países menos centrais na rede}
+\label{"Tabela 3"} 
+\end{table}
+
+
+
+\section{Conclusão}
+
+Apenas avaliando a topologia da rede, foi possível medir a o grau de importância dos vértices no cenário internacional, considerando apenas o fluxo de crédito no mundo. O resultado obtido foi condizente com aquilo que é observado no mundo real, com as grandes potências econômicas ocupando as primeiras posições em centralidade. 
+
+\section{Referencias}
+
+
+\bibliographystyle{sbc}
+%\bibliography{sbc-template}
+World Bank, Major Contract Awards. Disponível em: http://finances.worldbank.org/Procurement/Major-Contract-Awards/kdui-wcs3/data, Acesso em: 06 de novembro de 2016
+
+Page, Lawrence and Brin, Sergey and Motwani, Rajeev and Winograd, Terry (1999) The PageRank Citation Ranking: Bringing Order to the Web. Technical Report. Stanford InfoLab
+
+\end{flushleft}
+\end{document}
